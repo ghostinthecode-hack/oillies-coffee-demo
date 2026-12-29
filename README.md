@@ -27,5 +27,7 @@ A modern, mobile-responsive demo website for a fictional specialty coffee shop, 
 
 To run this project locally:
 
-1. **Clone the repository:**
+1. **Clone the repository:**    ```bash
+   git clone https://github.com/ghostinthecode-hack/oillies-coffee-demo.git
+```
    
