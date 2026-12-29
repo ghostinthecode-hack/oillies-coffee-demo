@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Oillie’s Coffee</title>
+    <meta
+      name="claude:search"
+      content="A demo website for a fictional specialty coffee shop, Oillie’s Coffee. Visitors browse a filterable menu, read the story and try a sample reservation form. Cream and espresso editorial design with 3D tilt and scroll motion."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #faf7f2;
+        --ink: #221814;
+        --stone: #4a3e37;
+        --car: #b86b43;
+        --dark: #1c1410;
+        --card: #fffdf9;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light;
+      }
+      *,
+      *:before,
+      *:after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px));
+      }
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font:
+          16px/1.65 "DM Sans",
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      .mark {
+        font-family: Fraunces, Georgia, serif;
+        font-weight: 300;
+        line-height: 1.05;
+      }
+      h2 {
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        margin-bottom: 24px;
+      }
+      p {
+        color: var(--stone);
+      }
+      section {
+        max-width: 1180px;
+        margin: auto;
+        padding: 110px 24px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--car);
+        outline-offset: 3px;
+      }
+      nav {
+        position: sticky;
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        z-index: 9;
+        width: min(1180px, calc(100% - 20px));
+        margin: 10px auto 0;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 8px 8px 22px;
+        border-radius: 40px;
+        background: #faf7f2b8;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid #2218141a;
+      }
+      nav .mark {
+        font-size: 1.3rem;
+        font-style: italic;
+      }
+      nav ul {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+        font-size: 0.92rem;
+      }
+      nav .btn {
+        justify-self: end;
+        padding: 9px 20px;
+      }
+      .btn {
+        display: inline-block;
+        border: 1px solid var(--ink);
+        border-radius: 40px;
+        padding: 14px 30px;
+        font:
+          500 0.95rem "DM Sans",
+          sans-serif;
+        background: var(--ink);
+        color: var(--cream);
+        cursor: pointer;
+        transition: transform 0.25s ease-out;
+      }
+      .ghost {
+        background: none;
+        color: var(--ink);
+        border-color: #22181440;
+      }
+      .hero {
+        min-height: calc(100svh - 80px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-block: 30px;
+      }
+      h1 {
+        font-style: italic;
+        font-size: clamp(3.2rem, 12.5vw, 9.5rem);
+        letter-spacing: -0.035em;
+      }
+      .hero p {
+        max-width: 470px;
+        margin: 8px 0 22px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .stage {
+        width: min(760px, 100%);
+        height: clamp(260px, 44svh, 430px);
+        margin: 18px 0;
+      }
+      .tilt.shot {
+        padding: 10px;
+        box-shadow: 0 45px 70px -30px #22181499;
+      }
+      .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 13px;
+        background: #3a271d;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        gap: 90px;
+        align-items: center;
+      }
+      .frame {
+        perspective: 1100px;
+      }
+      .frame img {
+        aspect-ratio: 10/13;
+        object-fit: cover;
+        display: block;
+        width: 100%;
+        max-width: 440px;
+        margin: auto;
+        border-radius: 200px 200px 18px 18px;
+        box-shadow: 24px 36px 60px #2218143d;
+        transform: rotateY(calc(var(--k, 0) * 16deg))
+          rotateX(calc(var(--k, 0) * 5deg));
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 40px;
+        border-top: 1px solid #22181422;
+        padding-top: 24px;
+      }
+      .stats div {
+        font:
+          300 1.6rem Fraunces,
+          serif;
+        color: var(--car);
+      }
+      .tabs {
+        position: relative;
+        display: inline-flex;
+        flex-wrap: wrap;
+        background: #2218140d;
+        border-radius: 30px;
+        padding: 5px;
+        margin-bottom: 34px;
+      }
+      .tabs button {
+        position: relative;
+        z-index: 1;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font:
+          500 0.9rem "DM Sans",
+          sans-serif;
+        padding: 9px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+      .tabs button[aria-pressed="true"] {
+        color: var(--cream);
+      }
+      #pill {
+        position: absolute;
+        background: var(--ink);
+        border-radius: 30px;
+        transition: all 0.4s cubic-bezier(0.3, 0.8, 0.2, 1);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        perspective: 1200px;
+      }
+      .rv {
+        opacity: 1;
+        transform: translateY(16px);
+        transition: transform 0.35s ease-out;
+      }
+      .rv.in {
+        transform: none;
+      }
+      .tilt {
+        position: relative;
+        height: 100%;
+        padding: 26px;
+        background: var(--card);
+        border-radius: 20px;
+        border: 1px solid #22181412;
+        box-shadow: 0 14px 30px -18px #22181455;
+        transition:
+          transform 0.2s ease-out,
+          box-shadow 0.3s;
+      }
+      .tilt:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          circle at var(--mx, 50%) var(--my, 50%),
+          #e8a77b55,
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .tilt:hover {
+        box-shadow: 0 30px 45px -20px #5a2f1866;
+      }
+      .tilt:hover:after {
+        opacity: 1;
+      }
+      .item {
+        padding: 0;
+        overflow: hidden;
+      }
+      .item img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        background: #e8ddd0;
+      }
+      .item div {
+        padding: 20px 24px 24px;
+      }
+      .item h3 {
+        color: var(--ink);
+        font-size: 1.45rem;
+        margin-bottom: 10px;
+      }
+      .item p {
+        font-size: 0.95rem;
+        color: var(--stone);
+      }
+      .item b {
+        display: block;
+        margin-top: 18px;
+        color: var(--car);
+      }
+      .three {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        perspective: 1200px;
+      }
+      .three svg {
+        width: 40px;
+        height: 40px;
+        fill: none;
+        stroke: var(--car);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        margin-bottom: 34px;
+      }
+      .three h3 {
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+      }
+      .visit {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 20px;
+      }
+      dd {
+        color: var(--stone);
+      }
+      form {
+        display: grid;
+        gap: 14px;
+        background: var(--card);
+        padding: 30px;
+        border-radius: 24px;
+        box-shadow: 0 30px 60px -35px #22181466;
+      }
+      label {
+        font-size: 0.88rem;
+        font-weight: 500;
+      }
+      input,
+      textarea {
+        width: 100%;
+        margin-top: 4px;
+        padding: 12px 14px;
+        border: 1px solid #2218142b;
+        border-radius: 12px;
+        background: var(--cream);
+        color: var(--ink);
+        font:
+          16px "DM Sans",
+          sans-serif;
+      }
+      footer {
+        background: var(--dark);
+        color: var(--cream);
+        padding: 70px 24px 30px;
+        text-align: center;
+      }
+      footer .mark {
+        font-size: clamp(3rem, 13vw, 11rem);
+        font-style: italic;
+        color: #c9a58c;
+      }
+      footer .row {
+        gap: 28px;
+        margin: 26px 0;
+      }
+      footer small {
+        color: #e8ddd0;
+      }
+      @media (max-width: 760px) {
+        nav {
+          grid-template-columns: 1fr auto;
+          padding-left: 16px;
+          border-radius: 28px;
+        }
+        nav ul {
+          flex-wrap: wrap;
+          gap: 4px 16px;
+          grid-column: 1/-1;
+          grid-row: 2;
+          justify-content: center;
+          font-size: 0.85rem;
+        }
+        html {
+          scroll-padding-top: 150px;
+        }
+        section {
+          padding-block: 70px;
+        }
+        .about,
+        .visit,
+        .three {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hero {
+          min-height: calc(100svh - 120px);
+        }
+        .cup {
+          scale: 0.82;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .book {
+        max-width: 760px;
+        margin: auto;
+      }
+      .book form,
+      .ticket {
+        background: var(--card);
+        border-radius: 24px;
+        box-shadow: 0 30px 60px -35px #22181466;
+      }
+      .book form {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .book .wide,
+      .book fieldset {
+        grid-column: 1/-1;
+      }
+      .book select {
+        width: 100%;
+        margin-top: 4px;
+        padding: 12px 14px;
+        border: 1px solid #2218142b;
+        border-radius: 12px;
+        background: var(--cream);
+        color: var(--ink);
+        font:
+          16px "DM Sans",
+          sans-serif;
+      }
+      fieldset {
+        border: 0;
+        min-width: 0;
+      }
+      legend {
+        font-size: 0.88rem;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+      .slots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .slots label {
+        position: relative;
+      }
+      .slots input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .slots span {
+        display: block;
+        padding: 9px 16px;
+        border: 1px solid #22181440;
+        border-radius: 30px;
+        cursor: pointer;
+      }
+      .slots :checked + span {
+        background: var(--ink);
+        color: var(--cream);
+      }
+      .slots :disabled + span {
+        color: #75685f;
+        border-style: dashed;
+        text-decoration: line-through;
+        cursor: not-allowed;
+      }
+      .slots :focus-visible + span {
+        outline: 2px solid var(--car);
+        outline-offset: 3px;
+      }
+      #note {
+        grid-column: 1/-1;
+      }
+      #note:empty {
+        display: none;
+      }
+      .ticket {
+        overflow: hidden;
+        text-align: center;
+        animation: arrive 0.45s ease-out;
+      }
+      .ticket[hidden],
+      .book form[hidden] {
+        display: none;
+      }
+      .ticket header {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 30px 20px;
+      }
+      .ticket h3 {
+        font-size: 2rem;
+      }
+      .ticket header p {
+        color: var(--cream);
+      }
+      .ticket dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+        padding: 8px 24px 26px;
+        border-bottom: 2px dashed #22181440;
+        overflow-wrap: anywhere;
+      }
+      .ticket .btn {
+        margin: 24px;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: perspective(1000px) rotateX(-12deg) translateY(20px);
+        }
+      }
+      @media (max-width: 560px) {
+        .book form {
+          grid-template-columns: 1fr;
+          padding: 22px;
+        }
+        .book form > * {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 1020px) {
+        nav {
+          grid-template-columns: 1fr auto;
+          padding-left: 16px;
+          border-radius: 28px;
+        }
+        nav ul {
+          flex-wrap: wrap;
+          gap: 4px 16px;
+          grid-column: 1/-1;
+          grid-row: 2;
+          justify-content: center;
+          font-size: 0.85rem;
+        }
+        html {
+          scroll-padding-top: 150px;
+        }
+      }
+      .faq {
+        max-width: 800px;
+      }
+      .faq details {
+        border-bottom: 1px solid #22181426;
+        padding: 18px 0;
+      }
+      .faq summary {
+        cursor: pointer;
+        font:
+          300 1.35rem Fraunces,
+          serif;
+        color: var(--ink);
+      }
+      .faq details p {
+        margin-top: 10px;
+      }
+
+      :root {
+        --car: #9a5330;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        z-index: 20;
+        background: var(--card);
+        padding: 12px;
+      }
+      img {
+        color: #fff;
+      }
+      .btn,
+      .tabs button,
+      .slots span,
+      footer .row a,
+      nav ul a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn i {
+        font-style: normal;
+        transition: translate 0.2s;
+      }
+      .btn:hover i {
+        translate: 4px 0;
+      }
+      nav ul a {
+        border-bottom: 2px solid transparent;
+      }
+      nav ul a[aria-current] {
+        border-color: var(--car);
+      }
+      #burger {
+        display: none;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 60px;
+        align-items: center;
+        text-align: left;
+        min-height: calc(100svh - 80px);
+      }
+      .hero h1 {
+        font-style: normal;
+        font-size: clamp(3.4rem, 8vw, 7.2rem);
+        line-height: 0.98;
+      }
+      h1 > span {
+        display: block;
+        animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      h1 > span:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+      h1 > span:nth-child(3) {
+        animation-delay: 0.16s;
+        color: var(--car);
+      }
+      @keyframes rise {
+        from {
+          translate: 0 40px;
+        }
+      }
+      .hero .row {
+        justify-content: flex-start;
+      }
+      .hero p {
+        margin: 22px 0 28px;
+      }
+      .stage {
+        height: min(680px, 74svh);
+        margin: 0;
+      }
+      .shot {
+        overflow: hidden;
+      }
+      .hero .shot img {
+        border-radius: 240px 240px 13px 13px;
+        scale: 1.06;
+      }
+      .tilt.shot {
+        border-radius: 250px 250px 20px 20px;
+      }
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+      }
+      .pin {
+        position: sticky;
+        top: 100px;
+        align-self: start;
+      }
+      .pin img {
+        width: 100%;
+        height: auto;
+        max-height: 62svh;
+        object-fit: cover;
+        border-radius: 18px;
+      }
+      .story ol {
+        list-style: none;
+      }
+      .story li {
+        min-height: 55svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-bottom: 1px solid #22181426;
+        transition: translate 0.5s;
+      }
+      .story li b {
+        font:
+          300 4.5rem Fraunces,
+          serif;
+        color: var(--car);
+      }
+      .story li h3 {
+        font-size: 2.4rem;
+        margin: 8px 0 12px;
+      }
+      .story li.on {
+        translate: 16px 0;
+      }
+      .feature {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        background: var(--ink);
+        color: var(--cream);
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .feature img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: scale 0.6s;
+      }
+      .feature:hover img {
+        scale: 1.04;
+      }
+      .feature div {
+        padding: 40px;
+        align-self: center;
+        position: relative;
+      }
+      .feature p {
+        color: #e8ddd0;
+      }
+      .feature h3 {
+        font-size: 2.4rem;
+        margin: 8px 0;
+      }
+      .feature b {
+        display: block;
+        margin-top: 20px;
+        font-size: 1.3rem;
+      }
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tilt.item {
+        display: grid;
+        grid-template-columns: 38% 1fr;
+        align-items: center;
+      }
+      .item img {
+        height: 100%;
+        aspect-ratio: auto;
+        min-height: 170px;
+      }
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 28px;
+      }
+      .gal img {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        transition: translate 0.3s;
+      }
+      .gal img:nth-child(even) {
+        margin-top: 40px;
+      }
+      .gal img:hover {
+        translate: 0 -8px;
+      }
+      @media (max-width: 1020px) {
+        html {
+          scroll-padding-top: 90px;
+        }
+        nav {
+          grid-template-columns: 1fr auto auto;
+          border-radius: 28px;
+        }
+        #burger {
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          background: none;
+          border: 0;
+          color: var(--ink);
+          grid-row: 1;
+          grid-column: 3;
+        }
+        nav .btn {
+          grid-row: 1;
+          grid-column: 2;
+        }
+        nav ul {
+          display: none;
+          grid-column: 1/-1;
+          flex-direction: column;
+          gap: 0;
+          font-size: 1rem;
+        }
+        nav ul.open {
+          display: flex;
+        }
+        nav ul a {
+          width: 100%;
+        }
+      }
+      @media (max-width: 760px) {
+        .hero,
+        .story,
+        .feature {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+        }
+        .feature {
+          gap: 0;
+        }
+        .stage {
+          height: 62svh;
+        }
+        .pin {
+          position: static;
+        }
+        .story li {
+          min-height: 0;
+          padding: 28px 0;
+        }
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .gal {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 420px) {
+        nav .mark {
+          font-size: 1.1rem;
+        }
+        nav .btn {
+          padding: 8px 14px;
+        }
+        .tilt.item {
+          grid-template-columns: 1fr;
+        }
+        .item img {
+          aspect-ratio: 4/3;
+          height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav aria-label="Main">
+      <a class="mark" href="#home">Oillie’s Coffee</a>
+      <button
+        id="burger"
+        aria-expanded="false"
+        aria-controls="links"
+        aria-label="Menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <ul id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reserve">Book a Table</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn" href="#reserve">Reserve</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="intro">
+          <h1>
+            <span>A slower</span> <span>kind of</span>
+            <span><em>morning.</em></span>
+          </h1>
+          <p>
+            Small-batch single-origin espresso, warm sourdough pastries, and a
+            calm corner crafted for slow mornings.
+          </p>
+          <div class="row">
+            <a class="btn magnet" href="#menu"
+              >Explore the Menu <i aria-hidden="true">→</i></a
+            ><a class="btn ghost" href="#reserve">Reserve a Table</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="tilt shot">
+            <img
+              src="https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&w=1000&h=1250&q=75"
+              width="1000"
+              height="1250"
+              fetchpriority="high"
+              alt="Latte art in a brown cup, close up"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="frame" id="frame">
+          <img
+            src="https://images.unsplash.com/photo-1775050704009-94e3a9cd223d?auto=format&fit=crop&w=800&h=1040&q=75"
+            alt="Barista pouring latte art into a cup"
+          />
+        </div>
+        <div class="rv">
+          <h2>Slow mornings, carefully made</h2>
+          <p>
+            Oillie’s Coffee began with a small roaster and a belief that the
+            first cup of the day shouldn’t be rushed. We buy single-origin lots,
+            roast them in small batches and pour every drink by hand, at a
+            counter where you’re welcome to linger.
+          </p>
+          <p style="margin-top: 14px">
+            Mornings here move at an easy pace. The ovens warm up before
+            sunrise, the first shots are dialled in by taste, and there’s always
+            a seat for a book, a laptop or a long chat.
+          </p>
+          <div class="stats">
+            <div>100% Single-Origin</div>
+            <div>Roasted Tuesdays</div>
+            <div>Since 2021</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="craft">
+        <div class="story">
+          <div class="pin">
+            <h2>From bean to cup</h2>
+            <img
+              loading="lazy"
+              width="700"
+              height="875"
+              src="https://images.unsplash.com/photo-1447653880973-a426557098a9?auto=format&fit=crop&w=700&h=875&q=75"
+              alt="Espresso with a heart in the crema"
+            />
+          </div>
+          <ol>
+            <li>
+              <b>01</b>
+              <h3>Source</h3>
+              <p>
+                We choose small single-origin lots for their character, from
+                bright and fruity to deep and chocolatey.
+              </p>
+            </li>
+            <li>
+              <b>02</b>
+              <h3>Roast</h3>
+              <p>
+                Small batches let us tune each roast to the bean, keeping
+                sweetness up and bitterness down.
+              </p>
+            </li>
+            <li>
+              <b>03</b>
+              <h3>Pour</h3>
+              <p>
+                Every cup is weighed, timed and tasted, so your flat white is as
+                good at 5 PM as at 8 AM.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="menu">
+        <h2>The menu</h2>
+        <article class="feature">
+          <img
+            loading="lazy"
+            width="900"
+            height="600"
+            src="https://images.unsplash.com/photo-1676506739319-70bff65bfc48?auto=format&fit=crop&w=900&h=600&q=75"
+            alt="Smoked Vanilla Oat Latte"
+          />
+          <div>
+            <p>This season’s pick</p>
+            <h3>Smoked Vanilla Oat Latte</h3>
+            <p>Gentle smoke, real vanilla and creamy oat.</p>
+            <b>$5.75</b>
+          </div>
+        </article>
+        <div class="tabs" id="tabs">
+          <span id="pill"></span
+          ><button data-c="all" aria-pressed="true">All</button
+          ><button data-c="hot" aria-pressed="false">Hot Espresso</button
+          ><button data-c="ice" aria-pressed="false">Iced Drinks</button
+          ><button data-c="bake" aria-pressed="false">Bakery</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section id="reserve">
+        <div class="book">
+          <h2>Reserve a table</h2>
+          <form id="booking">
+            <label
+              >Guest name<input name="guest" required autocomplete="name"
+            /></label>
+            <label>Phone or email<input name="contact" required /></label>
+            <label>Date<input type="date" name="date" required /></label>
+            <label>Number of guests<select name="guests"></select></label>
+            <fieldset>
+              <legend>Time</legend>
+              <div class="slots" id="slots"></div>
+            </fieldset>
+            <label class="wide"
+              >Seating preference<select name="seat">
+                <option>Window Seat</option>
+                <option>Quiet Work Corner</option>
+                <option>Outdoor Patio</option>
+                <option>Main Lounge</option>
+              </select></label
+            >
+            <label class="wide"
+              >Special request (optional)<textarea
+                name="request"
+                rows="3"
+              ></textarea>
+            </label>
+            <p id="note" role="alert"></p>
+            <button class="btn wide">Confirm Reservation</button>
+          </form>
+          <div class="ticket" id="ticket" hidden tabindex="-1">
+            <header>
+              <h3>Your table is set</h3>
+              <p id="ref"></p>
+            </header>
+            <dl id="summary"></dl>
+            <p style="padding: 16px 24px 0">
+              This is a demo ticket. No table has been booked.
+            </p>
+            <button class="btn" id="again" type="button">
+              Book Another Table
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="highlights">
+        <h2>Why stay a while</h2>
+        <div class="three">
+          <div class="rv">
+            <article class="tilt">
+              <svg viewBox="0 0 24 24">
+                <ellipse
+                  cx="12"
+                  cy="12"
+                  rx="7"
+                  ry="10"
+                  transform="rotate(35 12 12)"
+                />
+                <path d="M17 5c-8 3-2 11-10 14" />
+              </svg>
+              <h3>Direct-Trade Beans</h3>
+              <p>
+                Ethically sourced micro-lots roasted in small batches every
+                Tuesday.
+              </p>
+            </article>
+          </div>
+          <div class="rv" style="--d: 0.12s">
+            <article class="tilt">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 17C4 9 8 6 12 6s8 3 9 11l-5-2H8zM8 15l2-9M16 15l-2-9"
+                />
+              </svg>
+              <h3>Wild-Leavened Bakery</h3>
+              <p>
+                Croissants and seasonal pastries baked fresh before sunrise.
+              </p>
+            </article>
+          </div>
+          <div class="rv" style="--d: 0.24s">
+            <article class="tilt">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M2 9q10-9 20 0M5.500 13q6.500-6 13 0M9 17q3-3 6 0M12 20.500v.100"
+                />
+              </svg>
+              <h3>Quiet Work Sanctuary</h3>
+              <p>
+                Fast Wi-Fi, sunlit tables, and curated ambient vinyl playlists.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <h2>Around the table</h2>
+        <p>@oilliescoffee.demo, shown with stock photography.</p>
+        <div class="gal">
+          <img
+            loading="lazy"
+            width="600"
+            height="750"
+            src="https://images.unsplash.com/photo-1775050704009-94e3a9cd223d?auto=format&fit=crop&w=600&h=750&q=75"
+            alt="Barista pouring latte art"
+          /><img
+            loading="lazy"
+            width="600"
+            height="750"
+            src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&fit=crop&w=600&h=750&q=75"
+            alt="Iced coffee with cream"
+          /><img
+            loading="lazy"
+            width="600"
+            height="750"
+            src="https://images.unsplash.com/photo-1702090888946-d330cd452f5e?auto=format&fit=crop&w=600&h=750&q=75"
+            alt="A buttery croissant"
+          /><img
+            loading="lazy"
+            width="600"
+            height="750"
+            src="https://images.unsplash.com/photo-1757752463419-4f0788b2b544?auto=format&fit=crop&w=600&h=750&q=75"
+            alt="Toast with figs and pistachios"
+          />
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>Good to know</h2>
+        <details>
+          <summary>Do I need to book a table?</summary>
+          <p>
+            Walk-ins are welcome. Booking helps if you want a particular seat or
+            are coming as a group of up to eight.
+          </p>
+        </details>
+        <details>
+          <summary>Can I work from the café?</summary>
+          <p>
+            Yes. We have fast Wi-Fi, and the Quiet Work Corner is made for
+            focused hours.
+          </p>
+        </details>
+        <details>
+          <summary>Do you have plant-based milk?</summary>
+          <p>
+            Yes, oat milk is available. Tell us about any allergies before you
+            order.
+          </p>
+        </details>
+        <details>
+          <summary>Which drink should I try first?</summary>
+          <p>
+            If you like it smooth and gently sweet, start with the Honey
+            Cinnamon Flat White. On a warm day, try the Kyoto Slow-Drip Cold
+            Brew.
+          </p>
+        </details>
+      </section>
+
+      <section class="visit" id="contact">
+        <div class="rv">
+          <h2>Come by</h2>
+          <dl>
+            <dt>Hours</dt>
+            <dd>Mon–Sun, 7:30 AM – 8:30 PM</dd>
+            <dt>Address</dt>
+            <dd>214 Mercer Lane, Sample District</dd>
+            <dt>Phone</dt>
+            <dd>(555) 016-2278</dd>
+            <dt>Email</dt>
+            <dd>hello@oilliescoffee.demo</dd>
+          </dl>
+        </div>
+        <form class="rv" id="form">
+          <label>Name<input required autocomplete="name" /></label>
+          <label
+            >Email<input type="email" required autocomplete="email"
+          /></label>
+          <label>Your message<textarea rows="4" required></textarea></label>
+          <button class="btn">Send message</button>
+          <p id="done" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <div class="mark">Oillie’s Coffee</div>
+      <div class="row">
+        <a href="#about">About</a><a href="#menu">Menu</a
+        ><a href="#highlights">Highlights</a><a href="#contact">Contact</a>
+      </div>
+      <p style="color: inherit">Instagram: @oilliescoffee.demo</p>
+      <small>© 2026 Oillie’s Coffee. Sample Demo Website.</small>
+    </footer>
+
+    <script>
+      const $ = (s) => document.querySelector(s),
+        all = (s) => document.querySelectorAll(s);
+      const calm = matchMedia("(prefers-reduced-motion:reduce)").matches,
+        fine = matchMedia("(hover:hover) and (pointer:fine)").matches && !calm;
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: "80px" },
+      );
+
+      function tilt(el) {
+        if (!fine) return;
+        el.onpointermove = (e) => {
+          const r = el.getBoundingClientRect(),
+            x = (e.clientX - r.left) / r.width,
+            y = (e.clientY - r.top) / r.height;
+          el.style.transform = `perspective(1000px) rotateX(${(0.5 - y) * 9}deg) rotateY(${(x - 0.5) * 9}deg)`;
+          el.style.setProperty("--mx", x * 100 + "%");
+          el.style.setProperty("--my", y * 100 + "%");
+        };
+        el.onpointerleave = () => (el.style.transform = "");
+      }
+
+      const items = [
+        [
+          "hot",
+          "Velvet Double Espresso",
+          "4.00",
+          "Dark chocolate and black cherry, with a silky finish.",
+        ],
+        [
+          "hot",
+          "Smoked Vanilla Oat Latte",
+          "5.75",
+          "Gentle smoke, real vanilla and creamy oat.",
+        ],
+        [
+          "hot",
+          "Honey Cinnamon Flat White",
+          "5.25",
+          "Wildflower honey with a warm spice edge.",
+        ],
+        [
+          "ice",
+          "Kyoto Slow-Drip Cold Brew",
+          "5.50",
+          "Clean and syrupy, with notes of plum.",
+        ],
+        [
+          "ice",
+          "Iced Cardamom Cortado",
+          "5.25",
+          "Bright cardamom over a short, milky pour.",
+        ],
+        [
+          "bake",
+          "Brown Butter Croissant",
+          "4.75",
+          "Crisp layers with a nutty, toasted depth.",
+        ],
+        [
+          "bake",
+          "Pistachio Morning Bun",
+          "5.50",
+          "Caramelised sugar and roasted pistachio.",
+        ],
+        [
+          "bake",
+          "Whipped Ricotta & Fig Toast",
+          "9.00",
+          "Sourdough, fresh ricotta, fig and honey.",
+        ],
+      ];
+      const pics = [
+        "1447653880973-a426557098a9",
+        "1676506739319-70bff65bfc48",
+        "1673568438355-6136a2034d4b",
+        "1501006094252-8dc90bfd2c3f",
+        "1592663527359-cf6642f54cff",
+        "1702090888946-d330cd452f5e",
+        "1585560891464-4bd615bdf634",
+        "1757752463419-4f0788b2b544",
+      ];
+      function show(c) {
+        const g = $("#grid");
+        g.innerHTML = "";
+        items
+          .filter((i) => c == "all" || i[0] == c)
+          .forEach((i, n) => {
+            const d = document.createElement("div");
+            d.className = "rv";
+            d.style.setProperty("--d", (n % 4) * 0.08 + "s");
+            d.innerHTML = `<article class="tilt item"><img loading="lazy" width="700" height="525" src="https://images.unsplash.com/photo-${pics[items.indexOf(i)]}?auto=format&fit=crop&w=700&h=525&q=75" alt="${i[1]}"><div><h3>${i[1]}</h3><p>${i[3]}</p><b>$${i[2]}</b></div></article>`;
+            g.append(d);
+            tilt(d.firstChild);
+            io.observe(d);
+          });
+      }
+      function pill() {
+        const b = $("#tabs [aria-pressed=true]"),
+          p = $("#pill");
+        Object.assign(p.style, {
+          left: b.offsetLeft + "px",
+          top: b.offsetTop + "px",
+          width: b.offsetWidth + "px",
+          height: b.offsetHeight + "px",
+        });
+      }
+      all("#tabs button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            all("#tabs button").forEach((x) =>
+              x.setAttribute("aria-pressed", x == b),
+            );
+            pill();
+            show(b.dataset.c);
+          }),
+      );
+      show("all");
+      pill();
+      addEventListener("resize", pill);
+      document.fonts.ready.then(pill);
+      all(".rv").forEach((e) => io.observe(e));
+      all(".three .tilt").forEach(tilt);
+
+      tilt($(".shot"));
+      if (fine) {
+        const m = $(".magnet");
+        m.onpointermove = (e) => {
+          const r = m.getBoundingClientRect();
+          m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+        };
+        m.onpointerleave = () => (m.style.transform = "");
+      }
+
+      let tick = false;
+      function scroll() {
+        tick = false;
+        if (calm) return;
+        const r = $("#frame").getBoundingClientRect();
+        $("#frame").style.setProperty(
+          "--k",
+          Math.max(0, Math.min(1, r.top / innerHeight + 0.1)),
+        );
+        if (!fine) return;
+        const p = Math.min(1, scrollY / innerHeight);
+        $(".shot img").style.translate = `0 ${p * 24}px`;
+      }
+      addEventListener(
+        "scroll",
+        () => {
+          if (!tick) {
+            tick = true;
+            requestAnimationFrame(scroll);
+          }
+        },
+        { passive: true },
+      );
+      scroll();
+
+      $("#form").onsubmit = (e) => {
+        e.preventDefault();
+        e.target.reset();
+        $("#done").textContent =
+          "This is a demo site, so nothing was sent. Your form works as expected.";
+      };
+
+      const bf = $("#booking"),
+        tk = $("#ticket"),
+        f = bf.elements;
+      for (let n = 1; n <= 8; n++)
+        f.guests.add(new Option(n + (n > 1 ? " guests" : " guest"), n));
+      f.guests.value = 2;
+      $("#slots").innerHTML = [9, 11, 13, 15, 17, 19]
+        .map(
+          (h) =>
+            `<label><input type="radio" name="time" value="${h}" required><span>${h % 12 || 12}:00 ${h < 12 ? "AM" : "PM"}</span></label>`,
+        )
+        .join("");
+      const today = () => {
+        const d = new Date();
+        return new Date(d - d.getTimezoneOffset() * 6e4)
+          .toISOString()
+          .slice(0, 10);
+      };
+      function slots() {
+        const now = new Date(),
+          t = today();
+        f.date.min = t;
+        all("#slots input").forEach((i) => {
+          i.disabled = f.date.value == t && +i.value <= now.getHours();
+          if (i.disabled) i.checked = false;
+        });
+        $("#note").textContent =
+          f.date.value == t && !$("#slots input:not(:disabled)")
+            ? "No times are left today. Please pick another date."
+            : "";
+      }
+      function fresh() {
+        bf.reset();
+        f.guests.value = 2;
+        f.date.value = today();
+        slots();
+      }
+      f.date.onchange = slots;
+      f.contact.oninput = () => f.contact.setCustomValidity("");
+      fresh();
+      bf.onsubmit = (e) => {
+        e.preventDefault();
+        slots();
+        const c = f.contact.value.trim();
+        if (
+          !/^\S+@\S+\.\S+$/.test(c) &&
+          !(/^[+\d\s()-]+$/.test(c) && c.replace(/\D/g, "").length >= 7)
+        ) {
+          f.contact.setCustomValidity("Enter a phone number or email address.");
+        }
+        if (!bf.reportValidity()) return;
+        if (!$("#slots :checked")) return;
+        const rows = [
+          ["Name", f.guest.value.trim()],
+          [
+            "Date",
+            new Date(f.date.value + "T12:00").toLocaleDateString("en-US", {
+              weekday: "short",
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            }),
+          ],
+          ["Time", $("#slots :checked+span").textContent],
+          ["Guests", f.guests.value],
+          ["Seating", f.seat.value],
+        ];
+        if (f.request.value.trim())
+          rows.push(["Request", f.request.value.trim()]);
+        $("#summary").replaceChildren(
+          ...rows.map(([k, v]) => {
+            const d = document.createElement("div"),
+              a = document.createElement("dt"),
+              b = document.createElement("dd");
+            a.textContent = k;
+            b.textContent = v;
+            d.append(a, b);
+            return d;
+          }),
+        );
+        $("#ref").textContent =
+          "Booking reference #OC-" + Math.floor(1000 + Math.random() * 9000);
+        bf.hidden = true;
+        tk.hidden = false;
+        tk.focus({ preventScroll: true });
+        $("#reserve").scrollIntoView();
+      };
+      $("#again").onclick = () => {
+        fresh();
+        tk.hidden = true;
+        bf.hidden = false;
+        f.guest.focus({ preventScroll: true });
+      };
+
+      const burger = $("#burger"),
+        links = $("#links");
+      const menu = (o) => {
+        links.classList.toggle("open", o);
+        burger.setAttribute("aria-expanded", o);
+      };
+      burger.onclick = () => menu(!links.classList.contains("open"));
+      links.onclick = (e) => {
+        if (e.target.closest("a")) menu(false);
+      };
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && links.classList.contains("open")) {
+          menu(false);
+          burger.focus();
+        }
+      });
+      const spy = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting)
+              all("nav ul a").forEach((a) =>
+                a.hash == "#" + e.target.id
+                  ? a.setAttribute("aria-current", "location")
+                  : a.removeAttribute("aria-current"),
+              );
+          }),
+        { rootMargin: "-45% 0px -50%" },
+      );
+      all("main>section").forEach((x) => spy.observe(x));
+      const step = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)),
+        { rootMargin: "-35% 0px -35%" },
+      );
+      all(".story li").forEach((x) => step.observe(x));
+    </script>
+  </body>
+</html>
